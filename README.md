@@ -4,6 +4,8 @@ High-fidelity, deterministic **30Hz** headless *Arknights* battle simulation eng
 
 See the full design specification in [`docs/arknights_simulator_tech_spec.md`](docs/arknights_simulator_tech_spec.md).
 
+> **For AI Agents**: Read [`AGENT_GUIDE.md`](AGENT_GUIDE.md) (or start from [`llms.txt`](llms.txt)) and validate inputs against the JSON Schemas in [`schemas/`](schemas/).
+
 ## Key Highlights & Benchmarks
 
 Measured on a 16-thread Windows machine (`release` build, `main_1-7` active winning combat scripts):

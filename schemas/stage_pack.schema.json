@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wsylndg07/ark_sim/main/schemas/stage_pack.schema.json",
+  "title": "ark_sim StagePack",
+  "type": "object",
+  "required": ["id", "grid", "routes", "waves", "consts"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "default": "" },
+    "grid": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Row-major grid where grid[0] is y=0 (bottom row).",
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "enum": [
+            "high", "High", "HIGH", "Ranged",
+            "low", "Low", "LOW", "Melee",
+            "forbidden", "Forbidden", "FORBIDDEN",
+            "start", "Start", "START",
+            "end", "End", "END",
+            "hole", "Hole", "HOLE",
+            "roadblock", "Roadblock", "ROADBLOCK"
+          ]
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "start", "end"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "motion": { "type": "string", "enum": ["walk", "fly"], "default": "walk" },
+          "start": { "$ref": "#/$defs/GridPos" },
+          "end": { "$ref": "#/$defs/GridPos" },
+          "checkpoints": {
+            "type": "array",
+            "default": [],
+            "items": {
+              "type": "object",
+              "required": ["pos"],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "move", "Move", "MOVE",
+                    "wait_for_seconds", "WaitForSeconds", "WAIT_FOR_SECONDS",
+                    "appear_at_pos", "AppearAtPos", "APPEAR_AT_POS",
+                    "disappear", "Disappear", "DISAPPEAR",
+                    "patrol_move", "PatrolMove", "PATROL_MOVE"
+                  ],
+                  "default": "move"
+                },
+                "pos": { "$ref": "#/$defs/GridPos" },
+                "time_sec": { "type": "number", "minimum": 0, "default": 0 },
+                "random_offset": {
+                  "type": "array",
+                  "prefixItems": [{ "type": "number" }, { "type": "number" }],
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "default": [0, 0]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "waves": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["enemy_id", "route_id"],
+        "properties": {
+          "id": { "type": "string", "default": "" },
+          "enemy_id": { "type": "string", "minLength": 1 },
+          "route_id": { "type": "string", "minLength": 1 },
+          "spawn_frame": { "type": "integer", "minimum": 0, "default": 0 },
+          "count": { "type": "integer", "minimum": 1, "default": 1 },
+          "interval_frames": { "type": "integer", "minimum": 0, "default": 0 },
+          "pre_delay_frames": { "type": "integer", "minimum": 0, "default": 0 },
+          "after_wave": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "consts": {
+      "type": "object",
+      "required": ["init_dp", "max_life_points"],
+      "properties": {
+        "init_dp": { "type": "integer" },
+        "dp_rate_per_sec": { "type": "number", "minimum": 0, "default": 1.0 },
+        "max_dp": { "type": "integer", "default": 99 },
+        "max_life_points": { "type": "integer", "minimum": 1 },
+        "deploy_limit": { "type": "integer", "minimum": 1, "default": 8 },
+        "max_frames": { "type": "integer", "minimum": 1, "default": 18000 }
+      }
+    }
+  },
+  "$defs": {
+    "GridPos": {
+      "type": "array",
+      "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }],
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

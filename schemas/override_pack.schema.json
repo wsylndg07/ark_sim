@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wsylndg07/ark_sim/main/schemas/override_pack.schema.json",
+  "title": "ark_sim OverridePack",
+  "description": "Single override patch or array of override patches deep-merged onto registered packs.",
+  "oneOf": [
+    { "$ref": "#/$defs/OverrideItem" },
+    {
+      "type": "array",
+      "items": { "$ref": "#/$defs/OverrideItem" }
+    }
+  ],
+  "$defs": {
+    "OverrideItem": {
+      "type": "object",
+      "required": ["target_type", "id", "patch"],
+      "properties": {
+        "target_type": { "type": "string", "enum": ["stage", "operator", "enemy"] },
+        "id": { "type": "string", "minLength": 1 },
+        "patch": { "type": "object" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

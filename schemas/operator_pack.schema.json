@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wsylndg07/ark_sim/main/schemas/operator_pack.schema.json",
+  "title": "ark_sim OperatorPack",
+  "type": "object",
+  "required": ["id", "name", "stats", "frames"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "profession": {
+      "type": "string",
+      "enum": ["vanguard", "guard", "defender", "sniper", "caster", "medic", "supporter", "specialist"],
+      "default": "guard"
+    },
+    "position": {
+      "type": ["string", "null"],
+      "enum": ["melee", "ranged", "all", null]
+    },
+    "target_priority": {
+      "type": "string",
+      "enum": ["closest_to_goal", "anti_air_first", "lowest_def", "highest_weight", "lowest_hp_ratio"],
+      "default": "closest_to_goal"
+    },
+    "stats": {
+      "type": "object",
+      "required": ["max_hp", "atk", "def", "base_interval", "cost"],
+      "properties": {
+        "max_hp": { "type": "number", "exclusiveMinimum": 0 },
+        "atk": { "type": "number", "minimum": 0 },
+        "def": { "type": "number", "minimum": 0 },
+        "res": { "type": "number", "default": 0 },
+        "base_interval": { "type": "number", "exclusiveMinimum": 0 },
+        "base_aspd": { "type": "number", "default": 100.0 },
+        "block_cnt": { "type": "integer", "minimum": 0, "default": 1 },
+        "cost": { "type": "integer" },
+        "redeploy_sec": { "type": "number", "minimum": 0, "default": 70.0 },
+        "taunt_level": { "type": "integer", "default": 0 },
+        "can_target_air": { "type": "boolean", "default": true },
+        "can_target_ground": { "type": "boolean", "default": true },
+        "damage_type": { "$ref": "#/$defs/DamageType" }
+      }
+    },
+    "frames": { "$ref": "#/$defs/AttackFrames" },
+    "range": {
+      "type": "array",
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/TileOffset" },
+      "default": []
+    },
+    "passive_effects": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/EffectSpec" },
+      "default": []
+    },
+    "behavior_id": { "type": ["string", "null"] },
+    "skills": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["index", "sp_cost"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "name": { "type": "string", "default": "" },
+          "sp_init": { "type": "number", "minimum": 0, "default": 0 },
+          "sp_cost": { "type": "number", "minimum": 0 },
+          "sp_type": { "type": "string", "enum": ["auto", "attack", "defensive"], "default": "auto" },
+          "trigger": { "type": "string", "enum": ["manual", "auto"], "default": "manual" },
+          "duration_sec": { "type": "number", "minimum": 0, "default": 0 },
+          "effects": {
+            "type": "array",
+            "maxItems": 16,
+            "items": { "$ref": "#/$defs/EffectSpec" },
+            "default": []
+          },
+          "behavior_id": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "TileOffset": {
+      "type": "array",
+      "prefixItems": [{ "type": "integer" }, { "type": "integer" }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "AttackFrames": {
+      "type": "object",
+      "required": ["attack_windup", "attack_total"],
+      "properties": {
+        "attack_windup": { "type": "number", "minimum": 0 },
+        "attack_total": { "type": "number", "minimum": 0 },
+        "projectile_speed": { "type": "number", "minimum": 0, "default": 0 }
+      }
+    },
+    "DamageType": {
+      "type": "string",
+      "enum": ["physical", "arts", "true", "heal"],
+      "default": "physical"
+    },
+    "StatusKind": {
+      "type": "string",
+      "enum": ["stun", "freeze", "bind", "slow", "cold", "silence", "sleep"]
+    },
+    "StatKind": {
+      "type": "string",
+      "enum": ["max_hp", "atk", "def", "res", "aspd", "move_speed"]
+    },
+    "ModifierLayer": {
+      "type": "string",
+      "enum": ["direct_add", "direct_mul", "inspire", "final_mul", "final_add"]
+    },
+    "EffectSpec": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "tiles"],
+          "properties": {
+            "kind": { "const": "range_override" },
+            "tiles": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/TileOffset" } }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "count"],
+          "properties": {
+            "kind": { "const": "multi_target" },
+            "count": { "type": "integer", "minimum": 1, "maximum": 255 }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": { "kind": { "enum": ["block_all_target", "stop_attack"] } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "radius"],
+          "properties": {
+            "kind": { "const": "splash_radius" },
+            "radius": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "damage_type"],
+          "properties": {
+            "kind": { "const": "damage_type_override" },
+            "damage_type": { "$ref": "#/$defs/DamageType" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "stat", "layer", "value"],
+          "properties": {
+            "kind": { "const": "stat_mod" },
+            "stat": { "$ref": "#/$defs/StatKind" },
+            "layer": { "$ref": "#/$defs/ModifierLayer" },
+            "value": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": {
+              "enum": [
+                "atk_scale", "atk_add", "atk_mul", "def_add", "def_mul",
+                "res_add", "aspd_add", "interval_delta", "move_speed_mul",
+                "flat_def_ignore", "pct_def_ignore", "flat_res_ignore",
+                "pct_res_ignore", "dmg_amp", "sanctuary"
+              ]
+            },
+            "value": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "enum": ["block_add", "block_override", "taunt_add"] },
+            "value": { "type": "integer" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "fragile" },
+            "value": { "type": "number" },
+            "duration_sec": { "type": "number", "minimum": 0, "default": 1.0 }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "status", "duration_sec"],
+          "properties": {
+            "kind": { "const": "on_hit_status" },
+            "status": { "$ref": "#/$defs/StatusKind" },
+            "duration_sec": { "type": "number", "minimum": 0 },
+            "chance": { "type": "number", "minimum": 0, "maximum": 1, "default": 1.0 }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "amount"],
+          "properties": {
+            "kind": { "enum": ["dp_gain", "sp_gain"] },
+            "amount": { "type": "number" },
+            "interval_sec": { "type": "number", "minimum": 0, "default": 0.0 }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "amount"],
+          "properties": {
+            "kind": { "const": "shield" },
+            "amount": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "amount", "interval_sec"],
+          "properties": {
+            "kind": { "const": "periodic_heal" },
+            "amount": { "type": "number", "minimum": 0 },
+            "interval_sec": { "type": "number", "exclusiveMinimum": 0 },
+            "aoe_radius": { "type": "number", "minimum": 0, "default": 0.0 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

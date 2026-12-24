@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wsylndg07/ark_sim/main/schemas/script.schema.json",
+  "title": "ark_sim Script / Replay File",
+  "description": "Input format for `ark-sim run`, `ark-sim export-maa`, each line of `ark-sim batch` JSONL, and `tests/replays/*.json`.",
+  "type": "object",
+  "required": ["squad", "actions"],
+  "properties": {
+    "stage_id": {
+      "type": "string",
+      "description": "Optional stage id (used by differential replay fixtures)."
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Deterministic PRNG seed (u64)."
+    },
+    "max_frames": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Optional tick limit override."
+    },
+    "squad": {
+      "type": "array",
+      "maxItems": 13,
+      "items": {
+        "oneOf": [
+          {
+            "type": "array",
+            "prefixItems": [
+              { "type": "string", "minLength": 1 },
+              { "type": "integer", "minimum": 0, "maximum": 255 }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          {
+            "type": "object",
+            "required": ["id", "skill"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "skill": { "type": "integer", "minimum": 0, "maximum": 255 }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["frame", "type"],
+        "properties": {
+          "frame": { "type": "integer", "minimum": 0 },
+          "type": {
+            "type": "string",
+            "enum": ["deploy", "skill", "retreat", "wait", "Deploy", "Skill", "Retreat", "Wait"]
+          },
+          "op": { "type": "integer", "minimum": 0, "maximum": 12 },
+          "squad_idx": { "type": "integer", "minimum": 0, "maximum": 12 },
+          "pos": {
+            "type": "array",
+            "prefixItems": [{ "type": "integer" }, { "type": "integer" }],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "x": { "type": "integer" },
+          "y": { "type": "integer" },
+          "dir": {
+            "type": "string",
+            "enum": ["Up", "Down", "Left", "Right", "up", "down", "left", "right", "UP", "DOWN", "LEFT", "RIGHT"]
+          }
+        }
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "description": "Optional verification checkpoints for differential replay tests.",
+      "items": {
+        "type": "object",
+        "required": ["frame"],
+        "properties": {
+          "frame": { "type": "integer", "minimum": 0 },
+          "dp": { "type": "integer" },
+          "kills": { "type": "integer", "minimum": 0 },
+          "tolerance_frames": { "type": "integer", "minimum": 0, "default": 1 }
+        }
+      }
+    }
+  }
+}

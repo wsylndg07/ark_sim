@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wsylndg07/ark_sim/main/schemas/enemy_pack.schema.json",
+  "title": "ark_sim EnemyPack",
+  "type": "object",
+  "required": ["id", "name", "stats", "frames"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "motion": { "type": "string", "enum": ["walk", "fly"], "default": "walk" },
+    "stats": {
+      "type": "object",
+      "required": ["max_hp", "atk", "def"],
+      "properties": {
+        "max_hp": { "type": "number", "exclusiveMinimum": 0 },
+        "atk": { "type": "number", "minimum": 0 },
+        "def": { "type": "number", "minimum": 0 },
+        "res": { "type": "number", "default": 0 },
+        "base_interval": { "type": "number", "exclusiveMinimum": 0, "default": 2.0 },
+        "base_aspd": { "type": "number", "default": 100.0 },
+        "move_speed": { "type": "number", "minimum": 0, "default": 1.0 },
+        "mass_level": { "type": "integer", "minimum": 0, "maximum": 255, "default": 1 },
+        "range_radius": { "type": "number", "minimum": 0, "default": 0.0 },
+        "life_point_reduce": { "type": "integer", "minimum": 0, "default": 1 },
+        "taunt_level": { "type": "integer", "default": 0 },
+        "damage_type": { "$ref": "operator_pack.schema.json#/$defs/DamageType" }
+      }
+    },
+    "frames": { "$ref": "operator_pack.schema.json#/$defs/AttackFrames" },
+    "tags": {
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" }
+    },
+    "effects": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "operator_pack.schema.json#/$defs/EffectSpec" },
+      "default": []
+    },
+    "behavior_id": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,21 @@
+# ark_sim
+
+> High-fidelity deterministic 30Hz headless Arknights battle simulator in Rust with CLI (`ark-sim`), PyO3 bindings (`import ark_sim`), pluggable JSON/MessagePack DataPacks, and MAA Copilot JSON export.
+
+## Agent Entry Points
+- [AGENT_GUIDE.md](AGENT_GUIDE.md): Complete machine-friendly invocation manual (invariants, CLI flags, Python API, all 31 `EffectSpec` kinds, built-in `behavior_id`s, failure playbook).
+- [README.md](README.md): Project overview, benchmarks, and quick start.
+- [docs/arknights_simulator_tech_spec.md](docs/arknights_simulator_tech_spec.md): Full system design specification.
+
+## JSON Schemas (Draft 2020-12)
+- [schemas/script.schema.json](schemas/script.schema.json): CLI `script.json` / `scripts.jsonl` line format (and replay checkpoints).
+- [schemas/stage_pack.schema.json](schemas/stage_pack.schema.json): `StagePack` schema (`grid`, `routes`, `waves`, `consts`).
+- [schemas/operator_pack.schema.json](schemas/operator_pack.schema.json): `OperatorPack` schema (includes all 31 `EffectSpec` kinds).
+- [schemas/enemy_pack.schema.json](schemas/enemy_pack.schema.json): `EnemyPack` schema.
+- [schemas/override_pack.schema.json](schemas/override_pack.schema.json): `OverridePack` schema (single object or array).
+
+## Examples & Verification
+- [tests/verify_python.py](tests/verify_python.py): End-to-end Python 3.x API verification (`GameDatabase`, hot-register, hooks, `snapshot`/`restore`, `run_batch`, `export_maa`).
+- [tests/replays/main_1-7_basic.json](tests/replays/main_1-7_basic.json): Sample script & differential replay fixture.
+- [adapters/example_adapter.py](adapters/example_adapter.py): Hot-registering external crawler data into `GameDatabase`.
+- [packs/](packs/): Sample stages, operators, enemies, and calibration overrides.
