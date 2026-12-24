@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "ark_sim"
+version = "0.1.0"
+description = "High-fidelity 30Hz Arknights battle simulator engine"
+requires-python = ">=3.9"
+
+[tool.maturin]
+manifest-path = "crates/ark_py/Cargo.toml"
+module-name = "ark_sim"
+features = ["pyo3/extension-module"]

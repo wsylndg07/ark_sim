@@ -1,0 +1,23 @@
+{
+  "id": "enemy_1003_caster",
+  "name": "术师",
+  "motion": "walk",
+  "stats": {
+    "max_hp": 2200,
+    "atk": 260,
+    "def": 80,
+    "res": 40,
+    "base_interval": 3.0,
+    "move_speed": 0.8,
+    "mass_level": 1,
+    "range_radius": 2.4,
+    "life_point_reduce": 1,
+    "damage_type": "arts"
+  },
+  "frames": {
+    "attack_windup": 15.0,
+    "attack_total": 45.0,
+    "projectile_speed": 6.0
+  },
+  "tags": ["ranged", "invisible"]
+}

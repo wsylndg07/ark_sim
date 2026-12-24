@@ -1,0 +1,40 @@
+{
+  "id": "char_136_hsguma",
+  "name": "星熊",
+  "profession": "defender",
+  "position": "melee",
+  "stats": {
+    "max_hp": 3850,
+    "atk": 490,
+    "def": 783,
+    "res": 0.0,
+    "base_interval": 1.2,
+    "block_cnt": 3,
+    "cost": 23,
+    "redeploy_sec": 70.0,
+    "can_target_air": false,
+    "can_target_ground": true
+  },
+  "frames": {
+    "attack_windup": 12.0,
+    "attack_total": 36.0,
+    "projectile_speed": 0.0
+  },
+  "range": [[0, 0]],
+  "skills": [
+    {
+      "index": 3,
+      "name": "力之锯",
+      "sp_init": 35,
+      "sp_cost": 50,
+      "sp_type": "auto",
+      "trigger": "manual",
+      "duration_sec": 25.0,
+      "effects": [
+        { "kind": "atk_mul", "value": 1.4 },
+        { "kind": "def_mul", "value": 0.9 },
+        { "kind": "block_all_target" }
+      ]
+    }
+  ]
+}

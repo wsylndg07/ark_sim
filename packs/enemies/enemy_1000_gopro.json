@@ -1,0 +1,22 @@
+{
+  "id": "enemy_1000_gopro",
+  "name": "源石虫",
+  "motion": "walk",
+  "stats": {
+    "max_hp": 550,
+    "atk": 130,
+    "def": 0,
+    "res": 0,
+    "base_interval": 1.7,
+    "move_speed": 1.0,
+    "mass_level": 0,
+    "range_radius": 0.0,
+    "life_point_reduce": 1
+  },
+  "frames": {
+    "attack_windup": 10.0,
+    "attack_total": 30.0,
+    "projectile_speed": 0.0
+  },
+  "tags": []
+}

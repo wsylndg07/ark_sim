@@ -1,0 +1,40 @@
+{
+  "id": "char_151_myrtle",
+  "name": "桃金娘",
+  "profession": "vanguard",
+  "position": "melee",
+  "stats": {
+    "max_hp": 1565,
+    "atk": 520,
+    "def": 300,
+    "res": 0.0,
+    "base_interval": 1.3,
+    "block_cnt": 1,
+    "cost": 10,
+    "redeploy_sec": 70.0,
+    "can_target_air": false,
+    "can_target_ground": true
+  },
+  "frames": {
+    "attack_windup": 12.0,
+    "attack_total": 39.0,
+    "projectile_speed": 0.0
+  },
+  "range": [[0, 0]],
+  "skills": [
+    {
+      "index": 1,
+      "name": "支援指令·β型",
+      "sp_init": 13,
+      "sp_cost": 22,
+      "sp_type": "auto",
+      "trigger": "manual",
+      "duration_sec": 8.0,
+      "effects": [
+        { "kind": "stop_attack" },
+        { "kind": "block_override", "value": 0 }
+      ],
+      "behavior_id": "myrtle_s1_dp_gen"
+    }
+  ]
+}

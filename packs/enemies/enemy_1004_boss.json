@@ -1,0 +1,23 @@
+{
+  "id": "enemy_1004_boss",
+  "name": "拟态首领",
+  "motion": "walk",
+  "stats": {
+    "max_hp": 12000,
+    "atk": 650,
+    "def": 450,
+    "res": 30,
+    "base_interval": 2.6,
+    "move_speed": 0.65,
+    "mass_level": 5,
+    "range_radius": 2.0,
+    "life_point_reduce": 3
+  },
+  "frames": {
+    "attack_windup": 18.0,
+    "attack_total": 48.0,
+    "projectile_speed": 0.0
+  },
+  "tags": ["boss", "stun_immune", "freeze_immune"],
+  "behavior_id": "boss_phase_revive"
+}

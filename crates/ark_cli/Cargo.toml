@@ -1,0 +1,18 @@
+[package]
+name = "ark_cli"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ark-sim"
+path = "src/main.rs"
+
+[dependencies]
+ark_datapack.workspace = true
+ark_core.workspace = true
+ark_behaviors.workspace = true
+ark_maa_export.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true

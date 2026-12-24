@@ -1,0 +1,22 @@
+{
+  "id": "enemy_1002_drone",
+  "name": "妖怪",
+  "motion": "fly",
+  "stats": {
+    "max_hp": 1400,
+    "atk": 220,
+    "def": 80,
+    "res": 10,
+    "base_interval": 2.2,
+    "move_speed": 1.0,
+    "mass_level": 1,
+    "range_radius": 2.0,
+    "life_point_reduce": 1
+  },
+  "frames": {
+    "attack_windup": 10.0,
+    "attack_total": 30.0,
+    "projectile_speed": 7.0
+  },
+  "tags": ["flying", "ranged"]
+}

@@ -1,0 +1,11 @@
+[package]
+name = "ark_core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+ark_datapack.workspace = true
+serde.workspace = true
+rayon.workspace = true
+thiserror.workspace = true

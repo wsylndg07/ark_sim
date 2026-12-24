@@ -1,0 +1,17 @@
+/target/
+**/*.rs.bk
+*.pyd
+*.dll
+*.so
+*.dylib
+*.pdb
+*.exp
+*.lib
+*.exe
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+.pytest_cache/
+.DS_Store
+Thumbs.db

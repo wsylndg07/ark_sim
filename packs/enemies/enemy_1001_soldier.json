@@ -1,0 +1,22 @@
+{
+  "id": "enemy_1001_soldier",
+  "name": "士兵",
+  "motion": "walk",
+  "stats": {
+    "max_hp": 1650,
+    "atk": 200,
+    "def": 100,
+    "res": 0,
+    "base_interval": 2.0,
+    "move_speed": 1.1,
+    "mass_level": 1,
+    "range_radius": 0.0,
+    "life_point_reduce": 1
+  },
+  "frames": {
+    "attack_windup": 12.0,
+    "attack_total": 36.0,
+    "projectile_speed": 0.0
+  },
+  "tags": []
+}

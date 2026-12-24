@@ -1,0 +1,43 @@
+{
+  "id": "char_4064_mlynar",
+  "name": "玛恩纳",
+  "profession": "guard",
+  "position": "melee",
+  "stats": {
+    "max_hp": 3726,
+    "atk": 385,
+    "def": 502,
+    "res": 15.0,
+    "base_interval": 1.2,
+    "block_cnt": 3,
+    "cost": 12,
+    "redeploy_sec": 70.0,
+    "taunt_level": 1,
+    "can_target_air": false,
+    "can_target_ground": true
+  },
+  "frames": {
+    "attack_windup": 14.0,
+    "attack_total": 36.0,
+    "projectile_speed": 0.0
+  },
+  "range": [[0, 0], [1, 0]],
+  "behavior_id": "mlynar_trait",
+  "skills": [
+    {
+      "index": 3,
+      "name": "未照耀的荣光",
+      "sp_init": 20,
+      "sp_cost": 42,
+      "sp_type": "auto",
+      "trigger": "manual",
+      "duration_sec": 28.0,
+      "effects": [
+        { "kind": "range_override", "tiles": [[0, 0], [1, 0], [2, 0], [3, 0], [1, 1], [1, -1], [2, 1], [2, -1]] },
+        { "kind": "multi_target", "count": 5 },
+        { "kind": "atk_scale", "value": 1.8 }
+      ],
+      "behavior_id": "mlynar_s3_true_dmg_trait"
+    }
+  ]
+}

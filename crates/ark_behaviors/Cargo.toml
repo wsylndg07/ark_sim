@@ -1,0 +1,13 @@
+[package]
+name = "ark_behaviors"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+ark_datapack.workspace = true
+ark_core.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+serde.workspace = true

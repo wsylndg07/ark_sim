@@ -1,0 +1,24 @@
+{
+  "stage_id": "main_12-17",
+  "seed": 7,
+  "squad": [
+    ["char_151_myrtle", 1],
+    ["char_4064_mlynar", 3],
+    ["char_172_svrash", 3],
+    ["char_103_angel", 3],
+    ["char_136_hsguma", 3]
+  ],
+  "actions": [
+    { "frame": 1, "type": "deploy", "op": 0, "pos": [1, 1], "dir": "Right" },
+    { "frame": 90, "type": "deploy", "op": 1, "pos": [3, 1], "dir": "Right" },
+    { "frame": 280, "type": "skill", "op": 0 },
+    { "frame": 300, "type": "deploy", "op": 3, "pos": [3, 3], "dir": "Right" },
+    { "frame": 420, "type": "deploy", "op": 2, "pos": [4, 2], "dir": "Right" },
+    { "frame": 500, "type": "deploy", "op": 4, "pos": [5, 1], "dir": "Right" },
+    { "frame": 760, "type": "skill", "op": 1 },
+    { "frame": 880, "type": "skill", "op": 2 }
+  ],
+  "checkpoints": [
+    { "frame": 300, "kills": 0, "tolerance_frames": 1 }
+  ]
+}

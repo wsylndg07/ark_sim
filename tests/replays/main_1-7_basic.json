@@ -1,0 +1,17 @@
+{
+  "stage_id": "main_1-7",
+  "seed": 42,
+  "squad": [
+    ["char_151_myrtle", 1],
+    ["char_103_angel", 3]
+  ],
+  "actions": [
+    { "frame": 1, "type": "deploy", "op": 0, "pos": [2, 1], "dir": "Right" },
+    { "frame": 300, "type": "deploy", "op": 1, "pos": [3, 2], "dir": "Right" },
+    { "frame": 305, "type": "skill", "op": 0 }
+  ],
+  "checkpoints": [
+    { "frame": 300, "dp": 1, "kills": 2, "tolerance_frames": 1 },
+    { "frame": 1200, "kills": 7, "tolerance_frames": 1 }
+  ]
+}

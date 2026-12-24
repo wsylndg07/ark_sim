@@ -1,0 +1,9 @@
+{
+  "target_type": "operator",
+  "id": "char_4064_mlynar",
+  "patch": {
+    "frames": {
+      "attack_windup": 14.0
+    }
+  }
+}

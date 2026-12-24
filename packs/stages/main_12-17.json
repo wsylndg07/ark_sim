@@ -1,0 +1,29 @@
+{
+  "id": "main_12-17",
+  "name": "12-17 模拟高难",
+  "grid": [
+    ["Forbidden", "High",      "High",      "High",      "High",      "High",      "High",      "Forbidden"],
+    ["Start",     "Low",       "Low",       "Low",       "Low",       "Low",       "Low",       "End"],
+    ["Start",     "Low",       "Low",       "Low",       "Low",       "Low",       "Low",       "End"],
+    ["Forbidden", "High",      "High",      "High",      "High",      "High",      "High",      "Forbidden"]
+  ],
+  "routes": [
+    { "id": "r_low", "motion": "walk", "start": [0, 1], "end": [7, 1], "checkpoints": [] },
+    { "id": "r_high", "motion": "walk", "start": [0, 2], "end": [7, 2], "checkpoints": [] },
+    { "id": "r_air", "motion": "fly", "start": [0, 2], "end": [7, 2], "checkpoints": [] }
+  ],
+  "waves": [
+    { "id": "w1", "enemy_id": "enemy_1001_soldier", "route_id": "r_low", "spawn_frame": 90, "count": 4, "interval_frames": 60 },
+    { "id": "w2", "enemy_id": "enemy_1003_caster", "route_id": "r_high", "spawn_frame": 240, "count": 2, "interval_frames": 120 },
+    { "id": "w3", "enemy_id": "enemy_1002_drone", "route_id": "r_air", "spawn_frame": 300, "count": 2, "interval_frames": 90 },
+    { "id": "w4", "enemy_id": "enemy_1004_boss", "route_id": "r_low", "spawn_frame": 420, "count": 1, "interval_frames": 1 }
+  ],
+  "consts": {
+    "init_dp": 20,
+    "dp_rate_per_sec": 1.0,
+    "max_dp": 99,
+    "max_life_points": 3,
+    "deploy_limit": 8,
+    "max_frames": 10000
+  }
+}

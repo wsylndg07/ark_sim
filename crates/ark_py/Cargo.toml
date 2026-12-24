@@ -1,0 +1,20 @@
+[package]
+name = "ark_py"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "ark_sim"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+ark_datapack.workspace = true
+ark_core.workspace = true
+ark_behaviors.workspace = true
+ark_maa_export.workspace = true
+pyo3.workspace = true
+serde.workspace = true
+serde_json.workspace = true
